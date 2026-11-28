@@ -3,7 +3,7 @@
  *	The Regents of the University of California.  All rights reserved.
  * Copyright (c) 1997-2005
  *	Herbert Xu <herbert@gondor.apana.org.au>.  All rights reserved.
- * Copyright (c) 2018-2022
+ * Copyright (c) 2018-2026
  *	Harald van Dijk <harald@gigawatt.nl>.  All rights reserved.
  *
  * This code is derived from software contributed to Berkeley by
@@ -913,9 +913,7 @@ forkparent(struct job *jp, union node *n, int mode, pid_t pid)
 		struct procstat *ps = &jp->ps[jp->nprocs++];
 		ps->pid = pid;
 		ps->status = -1;
-		ps->cmd = nullstr;
-		if (n)
-			ps->cmd = commandtext(n);
+		ps->cmd = commandtext(n);
 	}
 }
 
@@ -1174,6 +1172,8 @@ commandtext(union node *n)
 	STARTSTACKSTR(cmdnextc);
 	cmdtxt(n);
 	name = stackblock();
+	if (cmdnextc == name)
+		return nullstr;
 	TRACE(("commandtext: name %p, end %p\n", name, cmdnextc));
 	return savestr(name);
 }
