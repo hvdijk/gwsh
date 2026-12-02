@@ -312,7 +312,7 @@ find_command(char *name, struct cmdentry *entry, int act, const char *path, cons
 	struct stat statb;
 	int e;
 	int updatetbl;
-	struct builtincmd *bcmd;
+	const struct builtincmd *bcmd;
 	int len;
 	int checkexec;
 
@@ -482,10 +482,10 @@ success:
  * Search the table of builtin commands.
  */
 
-struct builtincmd *
+const struct builtincmd *
 find_builtin(const char *name)
 {
-	struct builtincmd *bp;
+	const struct builtincmd *bp;
 
 	bp = bsearch(
 		&name, builtincmd, NUMBUILTINS, sizeof(struct builtincmd),

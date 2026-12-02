@@ -100,7 +100,7 @@ int main(int, char **);
 int
 main(int argc, char **argv)
 {
-	char *shinit;
+	const char *shinit;
 #if HAVE_COMPUTED_GOTO
 	void *volatile state = NULL;
 #define SET_STATE(s) (state = &&state##s)

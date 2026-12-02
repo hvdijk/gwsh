@@ -191,7 +191,7 @@ intmax_t setvarint(const char *, intmax_t, int);
 struct var *setvareq(char *s, int flags);
 struct strlist;
 void listsetvar(struct strlist *, int);
-char *lookupvar(const char *);
+const char *lookupvar(const char *);
 intmax_t lookupvarint(const char *);
 char **listvars(int, int, char ***);
 #define environment() listvars(VEXPORT, VUNSET, 0)
@@ -232,7 +232,7 @@ varequal(const char *a, const char *b)
  * Search the environment of a builtin command.
  */
 
-static inline char *
+static inline const char *
 bltinlookup(const char *name)
 {
 	return lookupvar(name);

@@ -757,6 +757,7 @@ varvalue(char *name, int varflags, int flags)
 {
 	int num;
 	char *p;
+	const char *q;
 	int i;
 	const char *sep;
 	char **ap;
@@ -810,8 +811,8 @@ numvar:
 		}
 		if (!*(ap = shellparam.p))
 			return -1;
-		while ((p = *ap++)) {
-			len += strtodest(p, quotes);
+		while ((q = *ap++)) {
+			len += strtodest(q, quotes);
 
 			if (*ap && sep) {
 				len++;
@@ -836,18 +837,18 @@ numvar:
 		num = atoi(name);
 		if (num < 0 || num > shellparam.nparam)
 			return -1;
-		p = num ? shellparam.p[num - 1] : arg0;
+		q = num ? shellparam.p[num - 1] : arg0;
 		goto value;
 	default:
-		p = lookupvar(name);
+		q = lookupvar(name);
 value:
-		if (!p)
+		if (!q)
 			return -1;
 
-		len = strtodest(p, quotes);
+		len = strtodest(q, quotes);
 #ifdef WITH_LOCALE
 		if (subtype == VSLENGTH)
-			count = mbccnt(p);
+			count = mbccnt(q);
 #endif
 		break;
 	}

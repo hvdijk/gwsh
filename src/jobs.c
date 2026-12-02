@@ -106,7 +106,7 @@ static void forkchild(struct job *, union node *, int);
 static void forkparent(struct job *, union node *, int, pid_t);
 static int dowait(int, struct job *);
 static int waitproc(int, int *);
-static char *commandtext(union node *);
+static const char *commandtext(union node *);
 static void cmdtxt(union node *);
 static void cmdlist(union node *, int);
 static void cmdputs(const char *);
@@ -1164,7 +1164,7 @@ RESET {
 
 static char *cmdnextc;
 
-static char *
+static const char *
 commandtext(union node *n)
 {
 	char *name;

@@ -573,7 +573,7 @@ simplecmd(void)
 				args && app == &args->narg.next &&
 				!vars && !redir
 			) {
-				struct builtincmd *bcmd;
+				const struct builtincmd *bcmd;
 				const char *name;
 
 				/* We have a function */
@@ -1436,7 +1436,7 @@ readtoken1_parsesub(char *out, int c, char *eofmark, int flags)
 {
 	int subtype;
 	int typeloc;
-	char *p;
+	const char *p;
 	int vsflags = flags;
 	static const char types[] = "}-+?=";
 

@@ -362,7 +362,7 @@ listsetvar(struct strlist *list, int flags)
  * Find the value of a variable.  Returns NULL if not set.
  */
 
-char *
+const char *
 lookupvar(const char *name)
 {
 	struct var *v;
